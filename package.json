@@ -9,25 +9,19 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/compiler-rs": "^0.5.0",
-    "@astrojs/markdown-satteri": "^0.5.0",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@jdevalk/astro-seo-graph": "^2.2.0",
-    "@lucide/astro": "^1.46.0",
-    "@resvg/resvg-js": "^2.6.2",
-    "astro": "^7.3.2",
-    "astro-compressor": "^2.0.0",
-    "satori": "^0.63.2",
-    "sharp": "^0.35.4"
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "prettier": "^3.9.6",
-    "prettier-plugin-astro": "^1.0.0"
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2"
   },
   "overrides": {
     "yaml": "latest",
-    "fflate": "latest",
     "esbuild": "latest",
     "astro": "$astro"
   },

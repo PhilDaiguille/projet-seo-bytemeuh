@@ -188,10 +188,7 @@ const graph = {
   <div class="cards-grid">
     {sorted.map((recette) => (
       <article class="card">
-        <a
-          href={`/blog/recettes/${recette.id}/`}
-          aria-label={`Recette : ${recette.data.title}`}
-        >
+        <a href={`/blog/recettes/${recette.id}/`}>
           <span class="sr-only">{recette.data.title}</span>
           <div class="card-image">
             {recette.data.featuredImage && (
@@ -202,7 +199,8 @@ const graph = {
                 height={267}
                 loading="lazy"
                 quality={50}
-                formats={["avif", "webp"]}
+                formats={["avif"]}
+                fallbackFormat="webp"
                 decoding="async"
               />
             )}

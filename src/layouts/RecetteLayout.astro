@@ -70,18 +70,10 @@ const graph = {
           }
         : {}),
       author: {
-        "@type": "Person",
-        "@id": `${authorPageUrl}#person`,
-        name: author.name,
-        url: authorPageUrl,
-        image: author.imageUrl,
-        jobTitle: author.jobTitle,
-        ...(author.sameAs.length > 0 ? { sameAs: author.sameAs } : {}),
-        worksFor: {
-          "@type": "Organization",
-          name: "Bytemeuh",
-          url: SITE_URL,
-        },
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "Bytemeuh",
+        url: SITE_URL,
       },
       publisher: {
         "@type": "Organization",
@@ -93,7 +85,7 @@ const graph = {
         },
       },
       datePublished: data.publishDate.toISOString(),
-      dateModified: data.publishDate.toISOString(),
+      dateModified: (data.updatedDate ?? data.publishDate).toISOString(),
       recipeCategory: data.category ?? "Plat principal",
       recipeCuisine: data.cuisine ?? "Cuisine française",
       prepTime: data.prepTime ?? "PT15M",
@@ -164,19 +156,12 @@ const graph = {
   ogImageAlt={data.featuredImageAlt}
   article={{
     publishedTime: data.publishDate,
+    modifiedTime: data.updatedDate,
     tags: data.tags,
     section: data.category,
   }}
   graph={graph}
 >
-  <!-- Reading progress -->
-  <div
-    class="reading-progress"
-    id="reading-progress"
-    style="width:0%"
-    aria-hidden="true"
-  ></div>
-
   <!-- Breadcrumb -->
   <nav aria-label="Fil d'ariane" class="breadcrumb">
     <ol>
@@ -252,10 +237,12 @@ const graph = {
           width={800}
           height={533}
           quality={50}
-          formats={["avif", "webp"]}
+          formats={["avif"]}
+          fallbackFormat="webp"
           loading="eager"
           decoding="async"
           fetchpriority="high"
+          layout="constrained"
         />
         <div class="recipe-hero-overlay" aria-hidden="true" />
         <div class="recipe-hero-content">
@@ -276,9 +263,7 @@ const graph = {
             </svg>
             Recette
           </span>
-          <h1 class="recipe-hero-title">
-            {data.title}
-          </h1>
+          <h1 class="recipe-hero-title">{data.title}</h1>
           <div
             class="recipe-meta-strip"
             role="list"
@@ -390,9 +375,7 @@ const graph = {
           </svg>
           Recette
         </span>
-        <h1 class="recipe-hero-title">
-          {data.title}
-        </h1>
+        <h1 class="recipe-hero-title">{data.title}</h1>
         <div
           class="recipe-meta-strip"
           role="list"
@@ -504,7 +487,6 @@ const graph = {
       <a href={authorPageUrl} rel="author">
         <strong>{author.name}</strong>
       </a>
-      , {author.jobTitle}
     </p>
 
     <AiNotice />
@@ -527,7 +509,7 @@ const graph = {
         {data.tips && data.tips.length > 0 && (
           <div class="recipe-tips-block">
             <h2 style="font-size:var(--text-base);font-weight:800;color:var(--color-text);margin-bottom:var(--space-3);letter-spacing:-0.01em;">
-              Conseils du chef
+              Conseils
             </h2>
             <ul>
               {data.tips.map((tip) => (

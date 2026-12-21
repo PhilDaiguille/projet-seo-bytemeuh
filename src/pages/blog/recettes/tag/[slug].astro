@@ -357,10 +357,7 @@ const graph = {
     <div class="cards-grid">
       {filtered.map((recette) => (
         <article class="card">
-          <a
-            href={`/blog/recettes/${recette.id}/`}
-            aria-label={`Recette : ${recette.data.title}`}
-          >
+          <a href={`/blog/recettes/${recette.id}/`}>
             <div class="card-image">
               {recette.data.featuredImage && (
                 <Picture
@@ -370,7 +367,8 @@ const graph = {
                   height={267}
                   loading="lazy"
                   quality={50}
-                  formats={["avif", "webp"]}
+                  formats={["avif"]}
+                  fallbackFormat="webp"
                   decoding="async"
                 />
               )}

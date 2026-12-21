@@ -1,19 +1,27 @@
-import { defineConfig, memoryCache, svgoOptimizer } from "astro/config";
+import { defineConfig, fontProviders, svgoOptimizer } from "astro/config";
 import sitemap, { ChangeFreqEnum } from "@astrojs/sitemap";
 import seoGraph from "@jdevalk/astro-seo-graph/integration";
 import { satteri } from "@astrojs/markdown-satteri";
 
-import compressor from "astro-compressor";
 import fs from "node:fs";
 
 const SITE_URL = "https://bytemeuh.phildaiguille.fr";
 
-// lastmod du sitemap lu dans le frontmatter (updatedDate sinon publishDate)
+// Lecture du frontmatter : lastmod du sitemap (updatedDate sinon publishDate)
+// et contrôle que chaque ogImage existe dans public/ (sinon 404 en production)
 const lastmod = {};
 for (const col of ["recettes", "articles"]) {
   for (const file of fs.readdirSync(`./src/content/${col}`)) {
     if (!file.endsWith(".md")) continue;
     const fm = fs.readFileSync(`./src/content/${col}/${file}`, "utf8");
+    const ogImage = fm.match(/^ogImage:\s*["']?([^"'\s]+)/m)?.[1];
+    if (
+      ogImage?.startsWith(SITE_URL) &&
+      !fs.existsSync(`./public${ogImage.slice(SITE_URL.length)}`)
+    )
+      throw new Error(
+        `${col}/${file} : ogImage absente de public/ (${ogImage})`,
+      );
     const date =
       fm.match(/^updatedDate:\s*["']?([\d-]+)/m)?.[1] ??
       fm.match(/^publishDate:\s*["']?([\d-]+)/m)?.[1];
@@ -32,9 +40,18 @@ export default defineConfig({
     svgOptimizer: svgoOptimizer(),
     clientPrerender: true,
   },
-  cache: {
-    provider: memoryCache(),
-  },
+  // Montserrat téléchargée au build (sous-ensemble latin) et servie depuis /_astro/
+  fonts: [
+    {
+      name: "Montserrat",
+      cssVariable: "--font-montserrat",
+      provider: fontProviders.fontsource(),
+      weights: ["100 900"],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["system-ui", "sans-serif"],
+    },
+  ],
   compressHTML: true,
   build: {
     // CSS global en fichier externe mis en cache (/_astro/) : allège chaque page HTML (ratio texte / HTML)
@@ -105,7 +122,6 @@ export default defineConfig({
         internalLinks: true,
       },
     }),
-    compressor({ brotli: true, zstd: false, gzip: false }),
   ],
 
   image: {

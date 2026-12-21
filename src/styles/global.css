@@ -1,11 +1,3 @@
-@font-face {
-  font-family: Montserrat;
-  src: url("/assets/fonts/Montserrat-VariableFont_wght.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -55,7 +47,7 @@
   --color-surface: var(--white);
 
   /* Typography */
-  --font: Montserrat, system-ui, sans-serif;
+  --font: var(--font-montserrat);
   --text-xs: 1.2rem;
   --text-sm: 1.4rem;
   --text-base: 1.6rem;

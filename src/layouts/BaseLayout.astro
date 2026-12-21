@@ -1,6 +1,6 @@
 ---
 import Seo from "@jdevalk/astro-seo-graph/Seo.astro";
-import { Image, Picture } from "astro:assets";
+import { Font, Image, Picture } from "astro:assets";
 import { getCollection } from "astro:content";
 import logoImg from "../assets/images/bytemeuh.webp";
 import "../styles/global.css";
@@ -21,6 +21,7 @@ interface Props {
   ogImageAlt?: string;
   article?: {
     publishedTime?: Date | string;
+    modifiedTime?: Date | string;
     tags?: string[];
     section?: string;
   };
@@ -55,14 +56,7 @@ const currentPath = Astro.url.pathname;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <link
-      rel="preload"
-      href="/assets/fonts/Montserrat-VariableFont_wght.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Font cssVariable="--font-montserrat" preload />
     <link rel="preconnect" href="https://analytics.phildaiguille.fr" />
     <Seo
       title={title}
@@ -72,8 +66,6 @@ const currentPath = Astro.url.pathname;
       ogType={ogType}
       ogImage={derivedOgImage}
       ogImageAlt={ogImageAlt ?? title}
-      ogImageWidth={1200}
-      ogImageHeight={675}
       siteName={SITE_NAME}
       locale="fr_FR"
       twitter={{ card: "summary_large_image" }}
@@ -124,12 +116,6 @@ const currentPath = Astro.url.pathname;
       data-website-id="642a9628-f025-426f-87a2-bdf1f48ed384"
       data-performance="true"
     ></script>
-    <script
-      is:inline
-      defer
-      src="https://analytics.phildaiguille.fr/recorder.js"
-      data-website-id="642a9628-f025-426f-87a2-bdf1f48ed384"
-    ></script>
   </head>
   <body>
     <!-- HEADER -->
@@ -147,7 +133,8 @@ const currentPath = Astro.url.pathname;
             width={40}
             height={40}
             quality={50}
-            formats={["avif", "webp"]}
+            formats={["avif"]}
+            fallbackFormat="webp"
             loading="eager"
             decoding="async"
           />

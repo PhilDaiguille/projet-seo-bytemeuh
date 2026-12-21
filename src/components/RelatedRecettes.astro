@@ -59,10 +59,7 @@ const related: CollectionEntry<"recettes">[] = [
     <div class="related-grid">
       {related.map((recette) => (
         <article class="related-card">
-          <a
-            href={`/blog/recettes/${recette.id}/`}
-            aria-label={`Recette : ${recette.data.title}`}
-          >
+          <a href={`/blog/recettes/${recette.id}/`}>
             {recette.data.featuredImage && (
               <div class="related-card-image">
                 <Picture
@@ -72,7 +69,8 @@ const related: CollectionEntry<"recettes">[] = [
                   height={267}
                   loading="lazy"
                   quality={50}
-                  formats={["avif", "webp"]}
+                  formats={["avif"]}
+                  fallbackFormat="webp"
                   decoding="async"
                 />
                 {recette.data.category && (
