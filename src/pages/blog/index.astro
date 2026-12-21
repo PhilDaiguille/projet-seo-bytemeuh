@@ -80,7 +80,6 @@ const graph = {
   <section class="section" aria-labelledby="blog-recettes-heading">
     <div class="section-header">
       <h2 class="section-title" id="blog-recettes-heading">
-        <span class="section-title-accent" aria-hidden="true"></span>
         Nos recettes
       </h2>
       <a
@@ -89,30 +88,12 @@ const graph = {
         aria-label="Voir toutes les recettes"
       >
         Toutes les recettes
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
       </a>
     </div>
     <div class="cards-grid">
       {sortedRecettes.map((recette) => (
         <article class="card">
-          <a
-            href={`/blog/recettes/${recette.id}/`}
-            aria-label={`Recette : ${recette.data.title}`}
-          >
+          <a href={`/blog/recettes/${recette.id}/`}>
             <div class="card-image">
               {recette.data.featuredImage && (
                 <Picture
@@ -122,11 +103,11 @@ const graph = {
                   height={267}
                   loading="lazy"
                   quality={50}
-                  formats={["avif", "webp"]}
+                  formats={["avif"]}
+                  fallbackFormat="webp"
                   decoding="async"
                 />
               )}
-              <span class="card-badge badge-recipe">Recette</span>
             </div>
             <div class="card-body">
               <div class="card-meta">
@@ -168,22 +149,6 @@ const graph = {
                     <span class="tag">{tag}</span>
                   ))}
                 </div>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  style="color:var(--color-primary)"
-                  aria-hidden="true"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
               </div>
             )}
           </a>
@@ -195,7 +160,6 @@ const graph = {
   <section class="section" aria-labelledby="blog-articles-heading">
     <div class="section-header">
       <h2 class="section-title" id="blog-articles-heading">
-        <span class="section-title-accent" aria-hidden="true"></span>
         Nos articles
       </h2>
       <a
@@ -204,30 +168,12 @@ const graph = {
         aria-label="Voir tous les articles"
       >
         Tous les articles
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
       </a>
     </div>
     <div class="cards-grid">
       {sortedArticles.map((article) => (
         <article class="card">
-          <a
-            href={`/blog/articles/${article.id}/`}
-            aria-label={`Article : ${article.data.title}`}
-          >
+          <a href={`/blog/articles/${article.id}/`}>
             <div class="card-image">
               {article.data.featuredImage && (
                 <Picture
@@ -237,11 +183,11 @@ const graph = {
                   height={267}
                   loading="lazy"
                   quality={50}
-                  formats={["avif", "webp"]}
+                  formats={["avif"]}
+                  fallbackFormat="webp"
                   decoding="async"
                 />
               )}
-              <span class="card-badge badge-article">Article</span>
             </div>
             <div class="card-body">
               <div class="card-meta">
@@ -284,22 +230,6 @@ const graph = {
                     <span class="tag">{tag}</span>
                   ))}
                 </div>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  style="color:var(--color-primary)"
-                  aria-hidden="true"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
               </div>
             )}
           </a>

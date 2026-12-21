@@ -75,9 +75,9 @@ variations:
 
 Préparez votre propre kebab de bœuf maison avec cette recette inspirée du döner kebap traditionnel. Du bœuf français mariné aux épices méditerranéennes, des légumes frais et une sauce blanche maison : voilà tout ce qu'il faut pour un kebab savoureux, sain et facile à réaliser chez soi.
 
-## L'histoire du kebab : du xixe siècle à nos cuisines
+## L'histoire du kebab : du XIXe siècle à nos cuisines
 
-Le kebab est l'un des plats de street food les plus consommés au monde. Son origine remonte au xixe siècle dans l'Empire ottoman, où les soldats faisaient rôtir de la viande grillée à la broche sur des épées. Cette technique de cuisson verticale a ensuite donné naissance au döner kebap — littéralement "viande qui tourne" en turc.
+Le kebab est l'un des plats de street food les plus consommés au monde. Son origine remonte au XIXe siècle dans l'Empire ottoman, où les soldats faisaient rôtir de la viande grillée à la broche sur des épées. Cette technique de cuisson verticale a ensuite donné naissance au döner kebap — littéralement "viande qui tourne" en turc.
 
 Au fil des migrations, ce plat s'est décliné en plusieurs versions régionales :
 

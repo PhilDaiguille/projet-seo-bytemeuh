@@ -28,28 +28,11 @@ const recettes = allRecettes
   .filter((r) => resolveAuthor(r.data.author, "recettes").slug === author.slug)
   .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
 
-const person = {
-  "@type": "Person",
-  "@id": `${pageUrl}#person`,
-  name: author.name,
-  url: pageUrl,
-  image: author.imageUrl,
-  jobTitle: author.jobTitle,
-  description: author.bio,
-  worksFor: {
-    "@type": "Organization",
-    name: "Bytemeuh",
-    url: SITE_URL,
-  },
-  ...(author.sameAs.length > 0 ? { sameAs: author.sameAs } : {}),
-};
-
 const graph = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfilePage",
-      mainEntity: person,
+      "@type": "WebPage",
       url: pageUrl,
       name: `${author.name} — ${author.jobTitle}`,
     },
@@ -147,7 +130,14 @@ const graph = {
     </header>
 
     <div class="article-content">
-      {author.bio.split("\n\n").map((p) => <p>{p}</p>)}
+      {author.bio.split("\n\n").map((p) => (
+        <p>{p}</p>
+      ))}
+      <p>
+        <strong>Personnage éditorial fictif</strong>, qui ne correspond à aucune
+        personne réelle. Voir{" "}
+        <a href="/mention-legales/#ia">notre politique d'usage de l'IA</a>.
+      </p>
     </div>
 
     {recettes.length > 0 && (

@@ -433,7 +433,7 @@ const cuisineData: Record<
 
 const cuisine = cuisineData[slug!] ?? {
   title: cuisineName,
-  intro: `Découvrez nos recettes de ${cuisineName.toLowerCase()}. Des plats savoureux préparés avec des produits de ferme Bytemeuh, dans le respect des traditions et des saisons.`,
+  intro: `Découvrez nos recettes de cuisine ${cuisineName.toLowerCase().replace(/^cuisine /, "")}. Des plats savoureux préparés avec des produits de ferme Bytemeuh, dans le respect des traditions et des saisons.`,
   tips: [
     "Utilisez des ingrédients de qualité pour des résultats optimaux",
     "Adaptez les quantités selon le nombre de personnes",
@@ -593,25 +593,6 @@ const graph = {
   </nav>
 
   <header class="pseo-header">
-    <span class="pseo-badge">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="10"></circle>
-        <line x1="2" y1="12" x2="22" y2="12"></line>
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-      </svg>
-      Cuisine
-    </span>
     <h1>Recettes de {cuisine.title}</h1>
     <p class="pseo-intro">{cuisine.intro}</p>
   </header>
@@ -620,10 +601,7 @@ const graph = {
     <div class="cards-grid">
       {filtered.map((recette) => (
         <article class="card">
-          <a
-            href={`/blog/recettes/${recette.id}/`}
-            aria-label={`Recette : ${recette.data.title}`}
-          >
+          <a href={`/blog/recettes/${recette.id}/`}>
             <div class="card-image">
               {recette.data.featuredImage && (
                 <Picture
@@ -633,11 +611,11 @@ const graph = {
                   height={267}
                   loading="lazy"
                   quality={50}
-                  formats={["avif", "webp"]}
+                  formats={["avif"]}
+                  fallbackFormat="webp"
                   decoding="async"
                 />
               )}
-              <span class="card-badge badge-recipe">Recette</span>
             </div>
             <div class="card-body">
               <div class="card-meta">
@@ -679,22 +657,6 @@ const graph = {
                     <span class="tag">{tag}</span>
                   ))}
                 </div>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  style="color:var(--color-primary)"
-                  aria-hidden="true"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
               </div>
             )}
           </a>

@@ -48,18 +48,10 @@ const graph = {
       description: data.description,
       image: imageUrl,
       author: {
-        "@type": "Person",
-        "@id": `${authorPageUrl}#person`,
-        name: author.name,
-        url: authorPageUrl,
-        image: author.imageUrl,
-        jobTitle: author.jobTitle,
-        ...(author.sameAs.length > 0 ? { sameAs: author.sameAs } : {}),
-        worksFor: {
-          "@type": "Organization",
-          name: "Bytemeuh",
-          url: SITE_URL,
-        },
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "Bytemeuh",
+        url: SITE_URL,
       },
       publisher: {
         "@type": "Organization",
@@ -210,12 +202,14 @@ const dateFormatted = data.publishDate.toLocaleDateString("fr-FR", {
           width={800}
           height={533}
           quality={50}
-          formats={["avif", "webp"]}
+          formats={["avif"]}
+          fallbackFormat="webp"
           loading="eager"
           decoding="async"
           fetchpriority="high"
+          layout="constrained"
+          sizes="(min-width: 900px) 640px, 100vw"
         />
-        <div class="article-hero-overlay" aria-hidden="true" />
         <h1 class="article-hero-title">{data.title}</h1>
       </figure>
     )}
@@ -296,7 +290,7 @@ const dateFormatted = data.publishDate.toLocaleDateString("fr-FR", {
           </span>
         )}
         {data.tags && data.tags.length > 0 && (
-          <div class="card-tags" style="margin-left: auto;">
+          <div class="card-tags">
             {data.tags.slice(0, 3).map((tag) => (
               <span class="tag">{tag}</span>
             ))}

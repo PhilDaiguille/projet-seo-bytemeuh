@@ -64,6 +64,7 @@ const recettes = defineCollection({
       variations: z.array(z.string()).optional(),
       video: z.string().optional(),
       faq: z.array(faqItem).optional(),
+      updatedDate: z.coerce.date().optional(),
     }),
 });
 

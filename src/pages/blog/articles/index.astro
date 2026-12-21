@@ -100,10 +100,7 @@ const graph = {
   <div class="cards-grid">
     {sorted.map((article) => (
       <article class="card">
-        <a
-          href={`/blog/articles/${article.id}/`}
-          aria-label={`Article : ${article.data.title}`}
-        >
+        <a href={`/blog/articles/${article.id}/`}>
           <div class="card-image">
             {article.data.featuredImage && (
               <Picture
@@ -113,11 +110,11 @@ const graph = {
                 height={267}
                 loading="lazy"
                 quality={50}
-                formats={["avif", "webp"]}
+                formats={["avif"]}
+                fallbackFormat="webp"
                 decoding="async"
               />
             )}
-            <span class="card-badge badge-article">Article</span>
           </div>
           <div class="card-body">
             <div class="card-meta">
@@ -160,22 +157,6 @@ const graph = {
                   <span class="tag">{tag}</span>
                 ))}
               </div>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                style="color:var(--color-primary)"
-                aria-hidden="true"
-              >
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
             </div>
           )}
         </a>

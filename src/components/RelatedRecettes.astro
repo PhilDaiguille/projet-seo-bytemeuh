@@ -32,37 +32,16 @@ const related: CollectionEntry<"recettes">[] = [
   <section class="related-section" aria-labelledby="related-recettes-heading">
     <div class="related-header">
       <h2 class="related-title" id="related-recettes-heading">
-        <span class="section-title-accent" aria-hidden="true" />
         D'autres recettes qui pourraient vous plaire
       </h2>
       <a href="/blog/recettes/" class="related-link">
         Toutes les recettes
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <>
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </>
-        </svg>
       </a>
     </div>
     <div class="related-grid">
       {related.map((recette) => (
         <article class="related-card">
-          <a
-            href={`/blog/recettes/${recette.id}/`}
-            aria-label={`Recette : ${recette.data.title}`}
-          >
+          <a href={`/blog/recettes/${recette.id}/`}>
             {recette.data.featuredImage && (
               <div class="related-card-image">
                 <Picture
@@ -72,7 +51,8 @@ const related: CollectionEntry<"recettes">[] = [
                   height={267}
                   loading="lazy"
                   quality={50}
-                  formats={["avif", "webp"]}
+                  formats={["avif"]}
+                  fallbackFormat="webp"
                   decoding="async"
                 />
                 {recette.data.category && (
