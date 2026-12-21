@@ -127,8 +127,9 @@ const graph = {
     <Picture
       src={heroImg}
       alt="Paysage de la ferme Bytemeuh en France — agriculture durable"
-      width={1200}
-      height={520}
+      width={1000}
+      height={809}
+      sizes="(min-width: 900px) 55vw, 100vw"
       quality={50}
       formats={["avif"]}
       fallbackFormat="webp"
@@ -137,25 +138,7 @@ const graph = {
       fetchpriority="high"
       layout="constrained"
     />
-    <div class="hero-banner-overlay" aria-hidden="true"></div>
     <div class="hero-banner-content">
-      <span class="hero-eyebrow">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="13"
-          height="13"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-        </svg>
-        Ferme française durable
-      </span>
       <h1 class="hero-title">
         Agriculture durable
         <br />
@@ -186,51 +169,15 @@ const graph = {
         </a>
         <a href="/blog/articles/" class="btn btn-ghost">
           Lire les articles
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
         </a>
       </div>
     </div>
   </figure>
 
-  <!-- STATS BAR -->
-  <div class="stats-bar" role="list" aria-label="Chiffres clés de Bytemeuh">
-    <div class="stat-item" role="listitem">
-      <div class="stat-value">{recettes.length}</div>
-      <div class="stat-label">Recettes publiées</div>
-    </div>
-    <div class="stat-item" role="listitem">
-      <div class="stat-value">{articles.length}</div>
-      <div class="stat-label">Articles rédigés</div>
-    </div>
-    <div class="stat-item" role="listitem">
-      <div class="stat-value">100%</div>
-      <div class="stat-label">Agriculture durable</div>
-    </div>
-    <div class="stat-item" role="listitem">
-      <div class="stat-value">FR</div>
-      <div class="stat-label">Produits français</div>
-    </div>
-  </div>
-
   <!-- LATEST RECIPES -->
   <section class="section" aria-labelledby="recettes-heading">
     <div class="section-header">
       <h2 class="section-title" id="recettes-heading">
-        <span class="section-title-accent" aria-hidden="true"></span>
         Nos dernières recettes
       </h2>
       <a
@@ -239,25 +186,10 @@ const graph = {
         aria-label="Voir toutes les recettes Bytemeuh"
       >
         Toutes les recettes
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
       </a>
     </div>
-    <div class="cards-grid">
-      {latestRecettes.map((recette) => (
+    <div class="cards-grid cards-une">
+      {latestRecettes.map((recette, i) => (
         <article class="card">
           <a href={`/blog/recettes/${recette.id}/`}>
             <div class="card-image">
@@ -265,8 +197,8 @@ const graph = {
                 <Picture
                   src={recette.data.featuredImage}
                   alt={recette.data.featuredImageAlt ?? recette.data.title}
-                  width={400}
-                  height={267}
+                  width={i === 0 ? 800 : 400}
+                  height={i === 0 ? 533 : 267}
                   loading="lazy"
                   quality={50}
                   formats={["avif"]}
@@ -274,7 +206,6 @@ const graph = {
                   decoding="async"
                 />
               )}
-              <span class="card-badge badge-recipe">Recette</span>
             </div>
             <div class="card-body">
               <div class="card-meta">
@@ -316,22 +247,6 @@ const graph = {
                     <span class="tag">{tag}</span>
                   ))}
                 </div>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  style="color:var(--color-primary)"
-                  aria-hidden="true"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
               </div>
             )}
           </a>
@@ -351,7 +266,6 @@ const graph = {
       id="expertise-heading"
       style="margin-bottom:var(--space-3);"
     >
-      <span class="section-title-accent" aria-hidden="true"></span>
       Notre engagement
     </h2>
     <p style="color:var(--color-muted);font-size:var(--text-sm);margin-bottom:0;">
@@ -435,7 +349,6 @@ const graph = {
   <section class="section" aria-labelledby="articles-heading">
     <div class="section-header">
       <h2 class="section-title" id="articles-heading">
-        <span class="section-title-accent" aria-hidden="true"></span>
         Nos derniers articles
       </h2>
       <a
@@ -444,21 +357,6 @@ const graph = {
         aria-label="Voir tous les articles Bytemeuh"
       >
         Tous les articles
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
       </a>
     </div>
     <div class="cards-grid">
@@ -479,7 +377,6 @@ const graph = {
                   decoding="async"
                 />
               )}
-              <span class="card-badge badge-article">Article</span>
             </div>
             <div class="card-body">
               <div class="card-meta">
@@ -522,22 +419,6 @@ const graph = {
                     <span class="tag">{tag}</span>
                   ))}
                 </div>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  style="color:var(--color-primary)"
-                  aria-hidden="true"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
               </div>
             )}
           </a>
@@ -557,7 +438,6 @@ const graph = {
       id="domaines-heading"
       style="margin-bottom:var(--space-3);"
     >
-      <span class="section-title-accent" aria-hidden="true"></span>
       Nos domaines d'expertise culinaire à la ferme Bytemeuh
     </h2>
     <p style="color:var(--color-muted);font-size:var(--text-sm);margin-bottom:0;">
@@ -645,7 +525,7 @@ const graph = {
 
   <!-- ASTUCES ET CONSEILS -->
   <section
-    class="surface"
+    class="surface surface-beurre"
     style="margin-bottom:var(--space-12);"
     aria-labelledby="astuces-heading"
   >
@@ -654,7 +534,6 @@ const graph = {
       id="astuces-heading"
       style="margin-bottom:var(--space-3);"
     >
-      <span class="section-title-accent" aria-hidden="true"></span>
       Astuces et conseils culinaires de l'équipe Bytemeuh
     </h2>
     <p style="color:var(--color-muted);font-size:var(--text-sm);margin-bottom:var(--space-8);">
@@ -757,7 +636,6 @@ const graph = {
       id="adresses-heading"
       style="margin-bottom:var(--space-3);"
     >
-      <span class="section-title-accent" aria-hidden="true"></span>
       Food-tech : les tendances à suivre
     </h2>
     <p style="color:var(--color-muted);font-size:var(--text-sm);margin-bottom:0;">
@@ -821,7 +699,7 @@ const graph = {
 
   <!-- POURQUOI CHOISIR BYTEMEUH -->
   <section
-    class="surface"
+    class="surface surface-pre"
     style="margin-bottom:var(--space-12);"
     aria-labelledby="pourquoi-heading"
   >
@@ -830,7 +708,6 @@ const graph = {
       id="pourquoi-heading"
       style="margin-bottom:var(--space-3);"
     >
-      <span class="section-title-accent" aria-hidden="true"></span>
       Pourquoi choisir Bytemeuh ?
     </h2>
     <p style="color:var(--color-muted);font-size:var(--text-sm);margin-bottom:var(--space-8);">

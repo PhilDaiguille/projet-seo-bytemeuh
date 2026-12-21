@@ -40,13 +40,13 @@ export default defineConfig({
     svgOptimizer: svgoOptimizer(),
     clientPrerender: true,
   },
-  // Montserrat téléchargée au build (sous-ensemble latin) et servie depuis /_astro/
+  // Police téléchargée au build (sous-ensemble latin) et servie depuis /_astro/
   fonts: [
     {
-      name: "Montserrat",
-      cssVariable: "--font-montserrat",
-      provider: fontProviders.fontsource(),
-      weights: ["100 900"],
+      name: "Bricolage Grotesque",
+      cssVariable: "--font-bricolage",
+      provider: fontProviders.google(),
+      weights: ["200 800"],
       styles: ["normal"],
       subsets: ["latin"],
       fallbacks: ["system-ui", "sans-serif"],

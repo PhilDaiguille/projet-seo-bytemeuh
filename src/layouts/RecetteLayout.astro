@@ -243,26 +243,9 @@ const graph = {
           decoding="async"
           fetchpriority="high"
           layout="constrained"
+          sizes="(min-width: 900px) 640px, 100vw"
         />
-        <div class="recipe-hero-overlay" aria-hidden="true" />
         <div class="recipe-hero-content">
-          <span class="recipe-hero-eyebrow">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 11l19-9-9 19-2-8-8-2z" />
-            </svg>
-            Recette
-          </span>
           <h1 class="recipe-hero-title">{data.title}</h1>
           <div
             class="recipe-meta-strip"
@@ -358,23 +341,6 @@ const graph = {
     {/* H1 fallback si pas d'image */}
     {!data.featuredImage && (
       <header class="recipe-no-image-header">
-        <span class="recipe-hero-eyebrow">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M3 11l19-9-9 19-2-8-8-2z" />
-          </svg>
-          Recette
-        </span>
         <h1 class="recipe-hero-title">{data.title}</h1>
         <div
           class="recipe-meta-strip"

@@ -208,8 +208,8 @@ const dateFormatted = data.publishDate.toLocaleDateString("fr-FR", {
           decoding="async"
           fetchpriority="high"
           layout="constrained"
+          sizes="(min-width: 900px) 640px, 100vw"
         />
-        <div class="article-hero-overlay" aria-hidden="true" />
         <h1 class="article-hero-title">{data.title}</h1>
       </figure>
     )}
@@ -290,7 +290,7 @@ const dateFormatted = data.publishDate.toLocaleDateString("fr-FR", {
           </span>
         )}
         {data.tags && data.tags.length > 0 && (
-          <div class="card-tags" style="margin-left: auto;">
+          <div class="card-tags">
             {data.tags.slice(0, 3).map((tag) => (
               <span class="tag">{tag}</span>
             ))}
